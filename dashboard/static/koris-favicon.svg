@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32">
+  <!-- Hexagon: pointy-top, center (16,16), circumradius 13 -->
+  <polygon
+    points="16,3 27.26,9.5 27.26,22.5 16,29 4.74,22.5 4.74,9.5"
+    fill="#1C1914"
+    stroke="#CD783C"
+    stroke-width="1.5"
+    stroke-linejoin="round"
+  />
+  <!-- K — vertical bar -->
+  <line x1="12" y1="9.5"  x2="12"   y2="22.5" stroke="#CD783C" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- K — upper diagonal -->
+  <line x1="12" y1="16"   x2="20.5" y2="9.5"  stroke="#CD783C" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- K — lower diagonal -->
+  <line x1="12" y1="16"   x2="20.5" y2="22.5" stroke="#CD783C" stroke-width="2.2" stroke-linecap="round"/>
+</svg>

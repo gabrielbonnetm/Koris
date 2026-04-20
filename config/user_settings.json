@@ -1,0 +1,61 @@
+{
+  "risk": {
+    "max_position_pct": 3,
+    "max_daily_trades": 8,
+    "stop_loss_pct": 3,
+    "daily_loss_limit_pct": 5,
+    "min_confidence": 58
+  },
+  "markets": {
+    "stocks": true,
+    "etfs": true,
+    "crypto": true,
+    "forex": true
+  },
+  "sources": {
+    "reuters": true,
+    "financial_times": true,
+    "cnbc": true,
+    "yahoo_finance": true,
+    "marketwatch": true,
+    "investing_com": true,
+    "seeking_alpha": true,
+    "nasdaq_news": true
+  },
+  "notifications": {
+    "trade_executed": false,
+    "daily_summary": false
+  },
+  "watchlist": [
+    "AAPL",
+    "TSLA",
+    "MSFT",
+    "NVDA",
+    "BTC-USD"
+  ],
+  "blacklist": [],
+  "trading_hours": {
+    "start": "09:30",
+    "end": "16:00",
+    "timezone": "America/New_York"
+  },
+  "initial_capital": 100000,
+  "risk_profile": "aggressive",
+  "confidence_threshold": 0.6,
+  "onboarding_completed": true,
+  "user_name": "Gabriel Bonnet",
+  "user_email": "gabrielbonnetm@gmail.com",
+  "data_sources": {
+    "enabled": true,
+    "cross_validation_threshold": 0.6,
+    "fmp": true,
+    "sec_edgar": true,
+    "fred": true,
+    "alpha_vantage": true,
+    "polygon": true,
+    "yahoo_technical": true,
+    "tradingview": true,
+    "vix": true,
+    "_keys_note": "API keys stored in .env — see FRED_API_KEY, ALPHA_VANTAGE_KEY, POLYGON_KEY, FMP_API_KEY"
+  }
+}

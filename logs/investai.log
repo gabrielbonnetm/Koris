@@ -1,0 +1,28 @@
+2026-04-20 13:35:48.476 | INFO     | broker.alpaca_client:reset_capital:66 - Paper account reset with $100,000 capital
+2026-04-20 16:25:25.397 | INFO     | broker.alpaca_client:reset_capital:66 - Paper account reset with $100,000 capital
+2026-04-20 16:30:38.582 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-20 16:30:38.584 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-20 16:31:25.406 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-20 16:31:25.409 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-20 16:35:00.016 | INFO     | core.engine:run_cycle:32 - === Trading cycle start ===
+2026-04-20 17:41:31.310 | WARNING  | news.fetcher:fetch_rss:110 - Failed to fetch nasdaq_news: [Errno 54] Connection reset by peer
+2026-04-20 17:41:31.330 | INFO     | news.fetcher:fetch_rss:112 - Fetched 5 articles from ['reuters', 'financial_times', 'cnbc', 'yahoo_finance', 'marketwatch', 'investing_com', 'seeking_alpha', 'nasdaq_news']
+2026-04-20 17:41:35.964 | DEBUG    | news.analyzer:batch_analyze:94 - Analyzed: Tesla Earnings: EV Sales Gain As Cash Flows Turn Negati → sell (55%)
+2026-04-20 17:41:38.706 | DEBUG    | news.analyzer:batch_analyze:94 - Analyzed: NVIDIA (NVDA) Sold Off Due to Investor Concerns About A → sell (62%)
+2026-04-20 17:41:41.492 | DEBUG    | news.analyzer:batch_analyze:94 - Analyzed: Microsoft Corporation (MSFT) Slid Despite Delivering Ro → hold (45%)
+2026-04-20 17:41:44.751 | DEBUG    | news.analyzer:batch_analyze:94 - Analyzed: Tesla Q1 earnings preview: Robotaxi rollout, mega capex → sell (62%)
+2026-04-20 17:41:48.210 | DEBUG    | news.analyzer:batch_analyze:94 - Analyzed: Why Tesla's Valuations Are Finally Justified (Rating Up → buy (62%)
+2026-04-20 17:41:48.210 | INFO     | news.analyzer:batch_analyze:101 - News analysis: 5 new / 0 skipped duplicates
+2026-04-20 17:41:49.762 | INFO     | core.strategy:evaluate:74 - SELL signal NVDA: 1/1 bearish, score 0.72 (+watchlist boost)
+2026-04-20 17:41:50.112 | INFO     | core.engine:_execute_sell:107 - No position to sell for NVDA
+2026-04-20 17:41:50.112 | INFO     | core.engine:run_cycle:86 - === Trading cycle complete ===
+2026-04-20 17:41:56.261 | INFO     | __main__:main:52 - Scheduler started — trading cycle runs every 5 min (market hours)
+2026-04-20 17:41:56.267 | INFO     | __main__:main:55 - Dashboard at http://0.0.0.0:8000
+2026-04-20 19:15:00.005 | INFO     | core.engine:run_cycle:32 - === Trading cycle start ===
+2026-04-20 19:40:46.958 | WARNING  | news.fetcher:fetch_rss:110 - Failed to fetch nasdaq_news: [Errno 54] Connection reset by peer
+2026-04-20 19:40:46.962 | INFO     | news.fetcher:fetch_rss:112 - Fetched 0 articles from ['reuters', 'financial_times', 'cnbc', 'yahoo_finance', 'marketwatch', 'investing_com', 'seeking_alpha', 'nasdaq_news']
+2026-04-20 19:40:46.963 | INFO     | core.engine:run_cycle:57 - No new articles
+2026-04-20 19:50:00.008 | INFO     | core.engine:run_cycle:32 - === Trading cycle start ===
+2026-04-20 20:35:29.768 | WARNING  | news.fetcher:fetch_rss:110 - Failed to fetch nasdaq_news: [Errno 54] Connection reset by peer
+2026-04-20 20:35:29.772 | INFO     | news.fetcher:fetch_rss:112 - Fetched 0 articles from ['reuters', 'financial_times', 'cnbc', 'yahoo_finance', 'marketwatch', 'investing_com', 'seeking_alpha', 'nasdaq_news']
+2026-04-20 20:35:29.772 | INFO     | core.engine:run_cycle:57 - No new articles

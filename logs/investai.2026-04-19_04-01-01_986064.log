@@ -1,0 +1,22 @@
+2026-04-19 04:01:01.999 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 04:01:02.004 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-19 04:08:54.760 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 04:08:54.761 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-19 04:10:23.243 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 04:10:23.244 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-19 04:18:45.503 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 04:18:45.504 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-19 04:47:20.883 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 04:47:20.885 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-19 13:20:51.143 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 13:20:51.145 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-19 13:45:17.768 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-19 13:45:17.770 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-20 02:34:27.497 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-20 02:34:27.500 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-20 02:35:10.335 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-20 02:35:10.337 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-20 02:35:53.080 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-20 02:35:53.082 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000
+2026-04-20 02:36:33.322 | INFO     | __main__:main:49 - Scheduler started — trading cycle runs every 15 min (market hours)
+2026-04-20 02:36:33.325 | INFO     | __main__:main:52 - Dashboard at http://0.0.0.0:8000

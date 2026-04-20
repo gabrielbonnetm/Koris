@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Koris — Setup</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@800&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --bg: #080C12; --panel: #0D1520; --card: #111820; --border: #1a2535;
+      --lime: #B6FF6A; --cyan: #4DDFFF; --amber: #FFB84D; --red: #FF5E5E;
+      --text: #C8D4E8; --muted: #4A6080;
+    }
+    html, body { height: 100%; background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; overflow: hidden; }
+
+    /* Scanline */
+    body::after { content:''; position:fixed; inset:0; background:repeating-linear-gradient(0deg,transparent,transparent 3px,rgba(0,0,0,0.035) 3px,rgba(0,0,0,0.035) 4px); pointer-events:none; z-index:9998; }
+
+    /* Progress bar */
+    .progress-track { position: fixed; top: 0; left: 0; right: 0; height: 3px; background: var(--border); z-index: 100; }
+    .progress-fill  { height: 100%; background: var(--lime); transition: width 0.4s ease; box-shadow: 0 0 8px rgba(182,255,106,0.5); }
+
+    /* Step label */
+    .step-label { position: fixed; top: 12px; right: 20px; font-family: 'Space Mono', monospace; font-size: 10px; letter-spacing: 0.12em; color: var(--muted); }
+
+    /* Screens viewport */
+    .viewport { width: 100vw; height: 100vh; overflow: hidden; position: relative; }
+    .screens-track { display: flex; height: 100%; transition: transform 0.3s ease; will-change: transform; }
+    .screen {
+      min-width: 100vw; height: 100%;
+      display: flex; flex-direction: column;
+      align-items: center; justify-content: center;
+      padding: 60px 24px 80px;
+    }
+
+    /* Logo */
+    .ob-logo { display: flex; align-items: center; gap: 12px; margin-bottom: 48px; }
+    .ob-logo-mark { width: 36px; height: 36px; background: var(--lime); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    .ob-logo-name { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 22px; color: #fff; letter-spacing: -0.02em; }
+
+    /* Headlines */
+    .ob-headline { font-family: 'Syne', sans-serif; font-weight: 800; font-size: clamp(24px, 5vw, 36px); color: #fff; text-align: center; margin-bottom: 10px; letter-spacing: -0.02em; }
+    .ob-sub { font-size: 14px; color: var(--muted); text-align: center; margin-bottom: 36px; max-width: 420px; line-height: 1.6; }
+
+    /* Card wrapper */
+    .ob-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 32px; width: 100%; max-width: 480px; position: relative; }
+    .ob-card::before { content:''; position:absolute; top:0;left:0;right:0;height:1px; background:linear-gradient(90deg,transparent,rgba(182,255,106,0.2),transparent); border-radius:12px 12px 0 0; }
+
+    /* Inputs */
+    .ob-label { font-family: 'Space Mono', monospace; font-size: 9px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); margin-bottom: 8px; display: block; }
+    .ob-input { width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 12px 14px; font-family: 'DM Sans', sans-serif; font-size: 15px; outline: none; transition: border-color 0.15s; margin-bottom: 18px; }
+    .ob-input:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(182,255,106,0.07); }
+    .ob-input::placeholder { color: var(--muted); }
+
+    /* Capital input with prefix */
+    .input-prefix-wrap { position: relative; margin-bottom: 18px; }
+    .input-prefix { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-family: 'Space Mono', monospace; font-size: 18px; color: var(--muted); pointer-events: none; }
+    .ob-input-lg { width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--text); border-radius: 6px; padding: 14px 14px 14px 32px; font-family: 'Space Mono', monospace; font-size: 26px; font-weight: 700; outline: none; transition: border-color 0.15s; }
+    .ob-input-lg:focus { border-color: var(--lime); box-shadow: 0 0 0 3px rgba(182,255,106,0.07); }
+
+    /* Quick-select buttons */
+    .quick-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+    .quick-btn { background: rgba(182,255,106,0.07); border: 1px solid rgba(182,255,106,0.2); color: var(--lime); border-radius: 5px; padding: 6px 14px; font-family: 'Space Mono', monospace; font-size: 11px; cursor: pointer; transition: background 0.12s; letter-spacing: 0.04em; }
+    .quick-btn:hover { background: rgba(182,255,106,0.15); }
+
+    /* Risk profile cards */
+    .risk-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; width: 100%; max-width: 580px; margin-bottom: 16px; }
+    .risk-card { border: 1px solid var(--border); border-radius: 8px; padding: 16px 12px; cursor: pointer; transition: border-color 0.15s, background 0.15s; position: relative; }
+    .risk-card:hover { border-color: var(--muted); }
+    .risk-card.selected { border-color: var(--cyan); background: rgba(77,223,255,0.05); }
+    .risk-card-name { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .risk-card.selected .risk-card-name { color: var(--cyan); }
+    .risk-card-stats { font-family: 'Space Mono', monospace; font-size: 9px; color: var(--muted); line-height: 1.9; }
+    .risk-chart { margin-top: 12px; display: none; }
+    .risk-card.selected .risk-chart { display: block; }
+    .risk-chart svg { width: 100%; height: 36px; }
+
+    /* Confidence slider */
+    .conf-slider-wrap { width: 100%; max-width: 480px; }
+    .ob-slider { width: 100%; -webkit-appearance: none; height: 4px; background: var(--border); border-radius: 2px; outline: none; cursor: pointer; margin: 16px 0; }
+    .ob-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: var(--lime); border: 3px solid var(--bg); box-shadow: 0 0 0 2px rgba(182,255,106,0.4); cursor: pointer; }
+    .conf-value { font-family: 'Space Mono', monospace; font-size: 48px; font-weight: 700; color: var(--lime); text-align: center; line-height: 1; margin-bottom: 10px; }
+    .conf-label { font-family: 'Space Mono', monospace; font-size: 11px; text-align: center; letter-spacing: 0.06em; }
+
+    /* Summary card */
+    .summary-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 24px; width: 100%; max-width: 440px; }
+    .summary-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(26,37,53,0.7); }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-key { font-family: 'Space Mono', monospace; font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+    .summary-val { font-family: 'Space Mono', monospace; font-size: 13px; color: var(--text); font-weight: 700; }
+
+    /* Nav buttons */
+    .ob-nav { display: flex; gap: 12px; margin-top: 28px; width: 100%; max-width: 480px; justify-content: flex-end; }
+    .btn-back { background: transparent; border: 1px solid var(--border); color: var(--muted); border-radius: 7px; padding: 11px 22px; font-family: 'DM Sans', sans-serif; font-size: 14px; cursor: pointer; transition: border-color 0.12s, color 0.12s; }
+    .btn-back:hover { border-color: var(--muted); color: var(--text); }
+    .btn-next { background: var(--lime); color: #080C12; border: none; border-radius: 7px; padding: 11px 28px; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 600; cursor: pointer; transition: box-shadow 0.15s, opacity 0.15s; letter-spacing: 0.01em; }
+    .btn-next:hover { box-shadow: 0 0 20px rgba(182,255,106,0.3); }
+    .btn-next:disabled { opacity: 0.4; cursor: not-allowed; }
+    .btn-cta { background: var(--lime); color: #080C12; border: none; border-radius: 7px; padding: 14px 36px; font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 800; cursor: pointer; transition: box-shadow 0.15s; letter-spacing: 0.01em; width: 100%; max-width: 440px; margin-top: 24px; }
+    .btn-cta:hover { box-shadow: 0 0 28px rgba(182,255,106,0.35); }
+    .btn-cta.success { background: #2d5a1a; color: var(--lime); }
+  </style>
+</head>
+<body>
+
+  <div class="progress-track">
+    <div class="progress-fill" id="progress-fill" style="width:20%"></div>
+  </div>
+  <div class="step-label" id="step-label">1 / 5</div>
+
+  <div class="viewport">
+    <div class="screens-track" id="screens-track">
+
+      <!-- Screen 1: Identity -->
+      <div class="screen" id="screen-1">
+        <div class="ob-logo">
+          <div class="ob-logo-mark">
+            <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+              <polyline points="2,16 7,8 12,12 17,4" stroke="#080C12" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="17" cy="4" r="2" fill="#080C12"/>
+            </svg>
+          </div>
+          <span class="ob-logo-name">KORIS</span>
+        </div>
+        <div class="ob-headline">Welcome to Koris</div>
+        <div class="ob-sub">Let's calibrate your trading engine</div>
+        <div class="ob-card">
+          <label class="ob-label" for="inp-name">Your Name</label>
+          <input class="ob-input" id="inp-name" type="text" placeholder="Alex Chen" autocomplete="name"/>
+          <label class="ob-label" for="inp-email">Email Address</label>
+          <input class="ob-input" id="inp-email" type="email" placeholder="alex@example.com" autocomplete="email" style="margin-bottom:0"/>
+        </div>
+        <div class="ob-nav">
+          <button class="btn-next" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Screen 2: Capital -->
+      <div class="screen" id="screen-2">
+        <div class="ob-headline">Define your starting capital</div>
+        <div class="ob-sub">This is your paper trading balance. No real money involved.</div>
+        <div class="ob-card">
+          <label class="ob-label">Starting Balance</label>
+          <div class="input-prefix-wrap">
+            <span class="input-prefix">$</span>
+            <input class="ob-input-lg" id="inp-capital" type="number" value="100000" min="1000" step="1000"/>
+          </div>
+          <div class="quick-btns">
+            <button class="quick-btn" onclick="setCapital(10000)">$10,000</button>
+            <button class="quick-btn" onclick="setCapital(50000)">$50,000</button>
+            <button class="quick-btn" onclick="setCapital(100000)">$100,000</button>
+            <button class="quick-btn" onclick="setCapital(500000)">$500,000</button>
+          </div>
+        </div>
+        <div class="ob-nav">
+          <button class="btn-back" onclick="goBack()">← Back</button>
+          <button class="btn-next" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Screen 3: Risk -->
+      <div class="screen" id="screen-3">
+        <div class="ob-headline">What's your risk appetite?</div>
+        <div class="ob-sub" style="margin-bottom:24px">Choose a profile that matches your strategy</div>
+        <div class="risk-grid">
+          <div class="risk-card" id="rc-conservative" onclick="selectRisk('conservative')">
+            <div class="risk-card-name">Conservative</div>
+            <div class="risk-card-stats">Position: 0.5%<br>Max trades: 2/day<br>Min conf: 80%</div>
+            <div class="risk-chart">
+              <svg viewBox="0 0 100 36" preserveAspectRatio="none">
+                <polyline points="0,26 15,25 30,26 45,24 60,26 75,25 100,26" stroke="#4DDFFF" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="risk-card selected" id="rc-moderate" onclick="selectRisk('moderate')">
+            <div class="risk-card-name">Moderate</div>
+            <div class="risk-card-stats">Position: 1%<br>Max trades: 3/day<br>Min conf: 65%</div>
+            <div class="risk-chart">
+              <svg viewBox="0 0 100 36" preserveAspectRatio="none">
+                <polyline points="0,22 10,16 20,26 30,14 40,24 50,16 60,24 70,14 80,22 90,16 100,20" stroke="#FFB84D" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+          <div class="risk-card" id="rc-aggressive" onclick="selectRisk('aggressive')">
+            <div class="risk-card-name">Aggressive</div>
+            <div class="risk-card-stats">Position: 3%<br>Max trades: 8/day<br>Min conf: 55%</div>
+            <div class="risk-chart">
+              <svg viewBox="0 0 100 36" preserveAspectRatio="none">
+                <polyline points="0,28 8,22 13,4 18,32 25,28 33,12 38,34 48,18 57,6 62,32 68,22 78,8 83,34 93,12 100,26" stroke="#FF5E5E" stroke-width="2" fill="none" stroke-linecap="round"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <div class="ob-nav" style="max-width:580px">
+          <button class="btn-back" onclick="goBack()">← Back</button>
+          <button class="btn-next" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Screen 4: Confidence -->
+      <div class="screen" id="screen-4">
+        <div class="ob-headline">How certain should Koris be?</div>
+        <div class="ob-sub">Signals below this threshold will be logged but never executed</div>
+        <div class="conf-slider-wrap">
+          <div class="conf-value" id="conf-display">0.70</div>
+          <div class="conf-label" id="conf-label" style="color:var(--lime)">Balanced — recommended</div>
+          <input class="ob-slider" id="inp-confidence" type="range" min="0.50" max="0.95" step="0.05" value="0.70" oninput="updateConf(this.value)"/>
+          <div style="display:flex;justify-content:space-between;font-family:'Space Mono',monospace;font-size:9px;color:var(--muted);margin-top:4px">
+            <span>0.50 — Permissive</span><span>0.95 — Strict</span>
+          </div>
+        </div>
+        <div class="ob-nav">
+          <button class="btn-back" onclick="goBack()">← Back</button>
+          <button class="btn-next" onclick="goNext()">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Screen 5: Summary -->
+      <div class="screen" id="screen-5">
+        <div class="ob-headline">Koris is ready</div>
+        <div class="ob-sub">Review your configuration before initializing</div>
+        <div class="summary-card">
+          <div class="summary-row"><span class="summary-key">Name</span><span class="summary-val" id="sum-name">—</span></div>
+          <div class="summary-row"><span class="summary-key">Capital</span><span class="summary-val" id="sum-capital">—</span></div>
+          <div class="summary-row"><span class="summary-key">Risk Profile</span><span class="summary-val" id="sum-risk">—</span></div>
+          <div class="summary-row"><span class="summary-key">Confidence Threshold</span><span class="summary-val" id="sum-conf">—</span></div>
+        </div>
+        <button class="btn-cta" id="btn-init" onclick="initialize()">Initialize Algorithm →</button>
+        <div style="margin-top:10px">
+          <button class="btn-back" onclick="goBack()">← Back</button>
+        </div>
+      </div>
+
+    </div><!-- /screens-track -->
+  </div><!-- /viewport -->
+
+  <script>
+  let _step = 1;
+  const TOTAL = 5;
+  let _risk = 'moderate';
+
+  // ── Navigation ──
+  function goNext() {
+    if (_step === 1 && !validateStep1()) return;
+    if (_step < TOTAL) { _step++; render(); }
+  }
+  function goBack() {
+    if (_step > 1) { _step--; render(); }
+  }
+
+  function validateStep1() {
+    const name = document.getElementById('inp-name').value.trim();
+    if (!name) { document.getElementById('inp-name').focus(); return false; }
+    return true;
+  }
+
+  function render() {
+    // Progress
+    document.getElementById('progress-fill').style.width = (_step / TOTAL * 100) + '%';
+    document.getElementById('step-label').textContent = _step + ' / ' + TOTAL;
+    // Slide
+    document.getElementById('screens-track').style.transform = `translateX(-${(_step - 1) * 100}vw)`;
+    // Populate summary on screen 5
+    if (_step === 5) populateSummary();
+  }
+
+  // ── Screen 2 ──
+  function setCapital(val) {
+    document.getElementById('inp-capital').value = val;
+  }
+
+  // ── Screen 3 ──
+  function selectRisk(name) {
+    _risk = name;
+    document.querySelectorAll('.risk-card').forEach(c => c.classList.remove('selected'));
+    document.getElementById('rc-' + name).classList.add('selected');
+  }
+
+  // ── Screen 4 ──
+  function updateConf(val) {
+    const v = parseFloat(val);
+    document.getElementById('conf-display').textContent = v.toFixed(2);
+    const el = document.getElementById('conf-label');
+    if (v <= 0.64) {
+      el.textContent = 'Permissive — more trades, higher risk';
+      el.style.color = 'var(--amber)';
+    } else if (v <= 0.79) {
+      el.textContent = 'Balanced — recommended';
+      el.style.color = 'var(--lime)';
+    } else {
+      el.textContent = 'Strict — fewer but higher quality trades';
+      el.style.color = 'var(--cyan)';
+    }
+  }
+
+  // ── Screen 5 ──
+  function populateSummary() {
+    const name    = document.getElementById('inp-name').value.trim() || '—';
+    const capital = parseFloat(document.getElementById('inp-capital').value) || 100000;
+    const conf    = parseFloat(document.getElementById('inp-confidence').value);
+    document.getElementById('sum-name').textContent    = name;
+    document.getElementById('sum-capital').textContent = '$' + capital.toLocaleString();
+    document.getElementById('sum-risk').textContent    = _risk.charAt(0).toUpperCase() + _risk.slice(1);
+    document.getElementById('sum-conf').textContent    = conf.toFixed(2);
+  }
+
+  async function initialize() {
+    const btn = document.getElementById('btn-init');
+    btn.disabled = true;
+    btn.textContent = 'Initializing…';
+
+    const payload = {
+      user_name:            document.getElementById('inp-name').value.trim(),
+      user_email:           document.getElementById('inp-email').value.trim(),
+      initial_balance:      parseFloat(document.getElementById('inp-capital').value) || 100000,
+      risk_profile:         _risk,
+      confidence_threshold: parseFloat(document.getElementById('inp-confidence').value),
+    };
+
+    try {
+      const res = await fetch('/api/onboarding', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const data = await res.json();
+      if (data.success) {
+        btn.textContent = '✓ Calibrated';
+        btn.classList.add('success');
+        setTimeout(() => { window.location.href = '/'; }, 900);
+      } else {
+        throw new Error('Server error');
+      }
+    } catch (e) {
+      btn.disabled = false;
+      btn.textContent = 'Retry →';
+    }
+  }
+  </script>
+</body>
+</html>
